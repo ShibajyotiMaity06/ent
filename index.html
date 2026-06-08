@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia ENT Care | Premium Ear, Nose & Throat Clinic New York</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-ivory: #FAF8F5;
+            --pure-white: #FFFFFF;
+            --deep-navy: #1F365C;
+            --medical-blue: #4D7EA8;
+            --elegant-gold: #C9A96E;
+            --text-main: #2C3E50;
+            --text-light: #5D6D7E;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--soft-ivory);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--deep-navy);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--elegant-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            color: var(--elegant-gold);
+        }
+
+        .btn-book-nav {
+            background-color: var(--elegant-gold);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn-book-nav:hover {
+            background-color: var(--deep-navy);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FAF8F5 0%, #FFFFFF 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background-color: var(--elegant-gold);
+            color: white;
+            border: 1px solid var(--elegant-gold);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--elegant-gold);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--deep-navy);
+            color: var(--deep-navy);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--deep-navy);
+            color: white;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 30px;
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge span:first-child {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--elegant-gold);
+        }
+
+        .badge span:last-child {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-1 { top: 20%; left: -10%; }
+        .card-2 { bottom: 20%; right: -5%; animation-delay: 2s; }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--elegant-gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        /* --- Services Section --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--elegant-gold);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--soft-ivory);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--medical-blue);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .learn-more {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--elegant-gold);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Why Choose Us --- */
+        .why-bg {
+            background-color: var(--deep-navy);
+            color: white;
+        }
+
+        .why-bg h2 {
+            color: white;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .why-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            color: var(--elegant-gold);
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* --- Gallery Section --- */
+        .gallery-masonry {
+            columns: 3 300px;
+            column-gap: 20px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(31, 54, 92, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        /* --- Testimonials --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .stars {
+            color: var(--elegant-gold);
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .patient {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .patient-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #eee;
+        }
+
+        .patient-info h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .patient-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* --- Doctor Section --- */
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .doctor-img {
+            background: #f0f0f0;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .doctor-info {
+            padding: 50px;
+        }
+
+        .dr-tag {
+            background: var(--soft-ivory);
+            color: var(--elegant-gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .doctor-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .doctor-info p {
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .achievements {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--soft-ivory);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--deep-navy);
+            font-weight: 500;
+        }
+
+        /* --- Appointment Section --- */
+        .appointment-box {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            padding: 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .appointment-info h2 {
+            margin-bottom: 20px;
+        }
+
+        .appointment-info p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .contact-mini {
+            margin-top: 40px;
+        }
+
+        .contact-mini-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--deep-navy);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #E1E8ED;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--elegant-gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 15px;
+        }
+
+        /* --- FAQ Section --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #E1E8ED;
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 25px 0;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+        }
+
+        .faq-icon {
+            width: 20px;
+            height: 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .faq-icon::before, .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--elegant-gold);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .faq-icon::before { width: 100%; height: 2px; }
+        .faq-icon::after { width: 2px; height: 100%; transition: var(--transition); }
+
+        .faq-item.active .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            color: var(--text-light);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 25px;
+        }
+
+        /* --- Contact & Footer --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .contact-card {
+            text-align: center;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 15px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #eee;
+            border-radius: 20px;
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            border: 1px solid #E1E8ED;
+        }
+
+        footer {
+            background: var(--deep-navy);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 {
+            color: var(--elegant-gold);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--elegant-gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--elegant-gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .doctor-card, .appointment-box {
+                grid-template-columns: 1fr;
+            }
+            .hero-text { text-align: center; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-btns, .trust-badges { justify-content: center; }
+            .hero-image { order: -1; }
+            .doctor-img { height: 400px; }
+            .appointment-info { text-align: center; }
+            .contact-mini { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            section { padding: 60px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-btns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V17L12 22L21 17V7L12 2Z" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 22V12" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12L21 7" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12L3 7" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Aurelia<span>ENT</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#why-us">Why Us</a>
+                    <a href="#doctor">Dr. Bennett</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#appointment" class="btn-book-nav">Book Now</a>
+                </div>
+                <div class="mobile-menu-btn">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text reveal">
+                    <h1>Helping You Breathe, Hear & Live Better</h1>
+                    <p>Advanced ENT care with compassionate specialists in the heart of New York. Experience world-class private healthcare tailored to your needs.</p>
+                    <div class="hero-btns">
+                        <a href="#appointment" class="btn btn-gold">Book Consultation</a>
+                        <a href="#services" class="btn btn-outline">Our Services</a>
+                    </div>
+                    <div class="trust-badges">
+                        <div class="badge">
+                            <span>Board Certified</span>
+                            <span>Specialists</span>
+                        </div>
+                        <div class="badge">
+                            <span>Same Week</span>
+                            <span>Appointments</span>
+                        </div>
+                        <div class="badge">
+                            <span>4.9★</span>
+                            <span>Patient Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image reveal">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Modern Clinic">
+                    <div class="floating-card card-1">
+                        <div class="service-icon" style="margin: 0; width: 40px; height: 40px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.9rem;">Expert Care</div>
+                            <div style="font-size: 0.7rem; color: var(--text-light);">Top NYC Specialists</div>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="service-icon" style="margin: 0; width: 40px; height: 40px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.9rem;">Latest Tech</div>
+                            <div style="font-size: 0.7rem; color: var(--text-light);">Advanced Diagnostics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" alt="Doctor Bennett">
+                </div>
+                <div class="about-content reveal">
+                    <h2 class="font-heading" style="font-size: 2.5rem; margin-bottom: 25px;">Excellence in Ear, Nose & Throat Care</h2>
+                    <p style="margin-bottom: 20px;">At Aurelia ENT Care, we combine luxury hospitality with world-class medical expertise. Our Manhattan practice is dedicated to providing personalized treatment plans using the most advanced diagnostic technology available.</p>
+                    <p>Whether you're seeking relief from chronic sinusitis, hearing loss, or sleep apnea, our team of board-certified specialists is here to guide you toward optimal health with compassion and precision.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="10000">0</span>
+                            <span class="stat-label">Patients Treated</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="12">0</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="98">0</span>
+                            <span class="stat-label">Satisfaction %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Services -->
+    <section id="services" style="background-color: white;">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Specialized Services</h2>
+                <p>Comprehensive care for all your ENT needs, from routine checkups to advanced surgical procedures.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Ear Care -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2"/></svg>
+                    </div>
+                    <h3>Ear Care</h3>
+                    <p>Comprehensive hearing tests, tinnitus management, and advanced ear infection treatments.</p>
+                    <a href="#" class="learn-more">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+                <!-- Nose Care -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M12 3 7 8M12 3l5 5"/></svg>
+                    </div>
+                    <h3>Nose Care</h3>
+                    <p>Expert sinus treatments, allergy management, and state-of-the-art nasal endoscopy.</p>
+                    <a href="#" class="learn-more">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+                <!-- Throat Care -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                    </div>
+                    <h3>Throat Care</h3>
+                    <p>Specialized care for voice disorders, tonsillitis treatment, and swallowing assessment.</p>
+                    <a href="#" class="learn-more">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+                <!-- Sleep & Breathing -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20M6 8v9"/></svg>
+                    </div>
+                    <h3>Sleep & Breathing</h3>
+                    <p>Advanced sleep apnea evaluations, snoring treatments, and airway assessments.</p>
+                    <a href="#" class="learn-more">Learn More <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="why-bg">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Why Choose Aurelia ENT?</h2>
+                <p style="color: rgba(255,255,255,0.7);">Experience the gold standard in private ENT healthcare in the heart of Manhattan.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Board-Certified Specialists</h3>
+                    <p>Our physicians are Ivy League-trained and board-certified with decades of combined experience.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3>Advanced Technology</h3>
+                    <p>We invest in the latest diagnostic and surgical tools to ensure the most accurate results.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h3>Personalized Care</h3>
+                    <p>No two patients are alike. We create tailored treatment plans that fit your lifestyle and needs.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3>Minimal Wait Times</h3>
+                    <p>Your time is valuable. We pride ourselves on efficient scheduling and minimal in-office waiting.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    </div>
+                    <h3>Insurance Assistance</h3>
+                    <p>Our dedicated team helps you navigate insurance claims and maximize your benefits.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>Emergency Access</h3>
+                    <p>We offer same-day appointments for urgent ENT issues and emergency consultations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Transforming Lives Through Better Health</h2>
+                <p>A glimpse into our state-of-the-art facility and the care we provide.</p>
+            </div>
+            <div class="gallery-masonry reveal">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80" alt="Clinic Interior">
+                    <div class="gallery-overlay"><span>Luxury Patient Lounge</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80" alt="Equipment">
+                    <div class="gallery-overlay"><span>Advanced Diagnostic Suite</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Consultation">
+                    <div class="gallery-overlay"><span>Personalized Consultations</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=600&q=80" alt="Staff">
+                    <div class="gallery-overlay"><span>Our Dedicated Team</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" style="background-color: var(--soft-ivory);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>What Our Patients Say</h2>
+                <p>Real experiences from patients who trusted us with their ENT care.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The best ENT experience I've ever had. Professional, thorough, and incredibly caring. Dr. Bennett took the time to explain everything clearly."</p>
+                    <div class="patient">
+                        <div class="patient-img"></div>
+                        <div class="patient-info">
+                            <h4>Sarah Jenkins</h4>
+                            <span>Tinnitus Patient</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"I had chronic sinus issues for years. After just two visits and a personalized plan, I can finally breathe properly. Life-changing care!"</p>
+                    <div class="patient">
+                        <div class="patient-img"></div>
+                        <div class="patient-info">
+                            <h4>Michael Ross</h4>
+                            <span>Sinus Treatment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"World-class facility and a very professional team. The appointment was on time, and the staff was extremely helpful with my insurance."</p>
+                    <div class="patient">
+                        <div class="patient-img"></div>
+                        <div class="patient-info">
+                            <h4>Emily Chen</h4>
+                            <span>Hearing Assessment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section id="doctor">
+        <div class="container">
+            <div class="doctor-card reveal">
+                <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71f153678e?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="doctor-info">
+                    <span class="dr-tag">Lead Physician</span>
+                    <h3>Dr. Olivia Bennett, MD</h3>
+                    <p>Dr. Bennett is a double board-certified otolaryngologist with over 15 years of experience in Manhattan. She specializes in advanced sinus surgery and hearing restoration.</p>
+                    <div class="achievements">
+                        <div class="achievement">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 2 2 2-2-2-5z"/><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>
+                            Top Doctor NYC
+                        </div>
+                        <div class="achievement">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Board Certified
+                        </div>
+                        <div class="achievement">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+                            15+ Years Experience
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" style="background-color: white;">
+        <div class="container">
+            <div class="appointment-box reveal">
+                <div class="appointment-info">
+                    <h2>Book Your Consultation</h2>
+                    <p>Take the first step towards better health. Our team will contact you within 2 business hours to confirm your appointment.</p>
+                    <div class="contact-mini">
+                        <div class="contact-mini-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>(212) 555-0198</span>
+                        </div>
+                        <div class="contact-mini-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>care@aureliaent.com</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="appointment-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="(212) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Service</label>
+                            <select>
+                                <option>Ear Care</option>
+                                <option>Nose Care</option>
+                                <option>Throat Care</option>
+                                <option>Sleep & Breathing</option>
+                                <option>General Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-submit">Schedule Consultation</button>
+                    <p class="form-note">Our team will contact you within 2 business hours.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about our practice and services.</p>
+            </div>
+            <div class="faq-container reveal">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Do you accept insurance?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we accept most major PPO insurance plans. Our team will help verify your coverage and benefits before your first visit to ensure a smooth experience.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How soon can I get an appointment?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We typically offer same-week appointments for new patients. For urgent matters, we strive to provide same-day or next-day consultations.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What conditions do you treat?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We treat a wide range of conditions related to the ear, nose, and throat, including sinusitis, hearing loss, allergies, sleep apnea, and voice disorders.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Do I need a referral?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>In most cases, a referral is not required for PPO plans. However, some HMO plans may require a referral from your primary care physician.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What should I bring to my appointment?
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Please bring your ID, insurance card, a list of current medications, and any relevant medical records or previous imaging results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: white;">
+        <div class="container">
+            <div class="contact-grid reveal">
+                <div class="contact-card">
+                    <h4>Visit Us</h4>
+                    <p>450 Park Avenue, 12th Floor<br>New York, NY 10022</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Call Us</h4>
+                    <p>(212) 555-0198<br>(212) 555-0199 (Fax)</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Email Us</h4>
+                    <p>care@aureliaent.com<br>info@aureliaent.com</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Hours</h4>
+                    <p>Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 1:00 PM</p>
+                </div>
+            </div>
+            <div class="map-placeholder reveal">
+                [ Interactive Map Placeholder - Park Ave, NYC ]
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo footer-logo">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L3 7V17L12 22L21 17V7L12 2Z" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Aurelia<span>ENT</span>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 25px;">Premium ENT care in the heart of New York City. Dedicated to excellence, innovation, and patient-centered treatment.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Clinic</a></li>
+                        <li><a href="#why-us">Why Choose Us</a></li>
+                        <li><a href="#doctor">Our Doctors</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#services">Ear Care</a></li>
+                        <li><a href="#services">Nose Care</a></li>
+                        <li><a href="#services">Throat Care</a></li>
+                        <li><a href="#services">Sleep & Breathing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-bottom: 15px;">Subscribe for health tips and clinic updates.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="email" placeholder="Email" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        <button class="btn btn-gold" style="padding: 10px 20px;">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aurelia ENT Care. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = 'var(--shadow-soft)';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // If it has stats, trigger counter
+                    const stats = entry.target.querySelectorAll('.stat-number');
+                    if (stats.length > 0) {
+                        stats.forEach(stat => animateValue(stat));
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Counter Animation
+        function animateValue(obj) {
+            const target = parseInt(obj.getAttribute('data-target'));
+            let current = 0;
+            const duration = 2000;
+            const stepTime = Math.abs(Math.floor(duration / target));
+            
+            const timer = setInterval(() => {
+                current += Math.ceil(target / 100);
+                if (current >= target) {
+                    obj.textContent = target.toLocaleString() + (target === 98 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    obj.textContent = current.toLocaleString();
+                }
+            }, stepTime);
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Form Submission (Prevent Default for demo)
+        document.querySelector('.appointment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your request has been sent. Our team will contact you shortly.');
+        });
+    </script>
+</body>
+</html>
